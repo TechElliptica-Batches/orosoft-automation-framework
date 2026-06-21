@@ -1,0 +1,15 @@
+{
+  "listQueryDefaults": {
+    "page": 1,
+    "pageSize": 10,
+    "sortBy": "createdAt",
+    "sortDir": "desc"
+  },
+  "filters": {
+    "category": "Electronics",
+    "status": "Active"
+  },
+  "selectedProductsPayload": {
+    "productIds": []
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "validUser": {
+    "firstName": "Jane",
+    "lastName": "Doe",
+    "email": "jane.doe@automation.test",
+    "phone": "+1-555-0199",
+    "role": "Engineer",
+    "status": "Active"
+  },
+  "updatedUser": {
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "role": "Manager",
+    "status": "Inactive"
+  },
+  "invalidUser": {
+    "firstName": "A",
+    "lastName": "B",
+    "email": "bad-email",
+    "phone": "123",
+    "role": "",
+    "status": ""
+  },
+  "roles": ["Manager", "Support", "Engineer", "QA", "Analyst"],
+  "statuses": ["Active", "Inactive"],
+  "listQueryDefaults": {
+    "page": 1,
+    "pageSize": 10,
+    "sortBy": "createdAt",
+    "sortDir": "desc"
+  }
+}
