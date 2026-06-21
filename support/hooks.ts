@@ -1,21 +1,18 @@
-const {
-  Before,
-  After,
-  setDefaultTimeout
-} = require("@cucumber/cucumber");
-const { chromium, request } = require("@playwright/test");
-const { env } = require("../config/environment");
-const { AuthApiClient } = require("../api/clients/authApiClient");
-const { UsersApiClient } = require("../api/clients/usersApiClient");
-const { ProductsApiClient } = require("../api/clients/productsApiClient");
-const { LoginPage } = require("../pages/LoginPage");
-const { DashboardPage } = require("../pages/DashboardPage");
-const { UsersPage } = require("../pages/UsersPage");
-const { ProductsPage } = require("../pages/ProductsPage");
+import { Before, After, setDefaultTimeout } from "@cucumber/cucumber";
+import { chromium, request } from "@playwright/test";
+import { AuthApiClient } from "../api/clients/authApiClient";
+import { UsersApiClient } from "../api/clients/usersApiClient";
+import { ProductsApiClient } from "../api/clients/productsApiClient";
+import { env } from "../config/environment";
+import { DashboardPage } from "../pages/DashboardPage";
+import { LoginPage } from "../pages/LoginPage";
+import { ProductsPage } from "../pages/ProductsPage";
+import { UsersPage } from "../pages/UsersPage";
+import { CustomWorld } from "./world";
 
 setDefaultTimeout(Number(process.env.DEFAULT_TIMEOUT || 30000));
 
-Before({ tags: "@ui" }, async function () {
+Before({ tags: "@ui" }, async function (this: CustomWorld) {
   this.browser = await chromium.launch({
     headless: env.headless,
     slowMo: env.slowMo
@@ -33,18 +30,18 @@ Before({ tags: "@ui" }, async function () {
   this.productsPage = new ProductsPage(this.page);
 });
 
-Before({ tags: "@api" }, async function () {
+Before({ tags: "@api" }, async function (this: CustomWorld) {
   this.apiRequest = await request.newContext();
   this.authApi = new AuthApiClient(this.apiRequest, env.usersApiBaseUrl);
   this.usersApi = new UsersApiClient(this.apiRequest, env.usersApiBaseUrl);
   this.productsApi = new ProductsApiClient(this.apiRequest, env.productsApiBaseUrl);
 });
 
-Before(function () {
+Before(function (this: CustomWorld) {
   this.resetScenarioState();
 });
 
-After({ tags: "@ui" }, async function () {
+After({ tags: "@ui" }, async function (this: CustomWorld) {
   if (this.context) await this.context.close();
   if (this.browser) await this.browser.close();
   this.browser = null;
@@ -52,9 +49,9 @@ After({ tags: "@ui" }, async function () {
   this.page = null;
 });
 
-After({ tags: "@api" }, async function () {
+After({ tags: "@api" }, async function (this: CustomWorld) {
   for (const user of this.createdUsers) {
-    if (user?.id) {
+    if (user?.id && this.apiRequest) {
       try {
         const client = new UsersApiClient(this.apiRequest, env.usersApiBaseUrl, this.authToken);
         await client.deleteUser(user.id);
@@ -68,7 +65,7 @@ After({ tags: "@api" }, async function () {
   this.apiRequest = null;
 });
 
-After({ tags: "@reset-selections" }, async function () {
+After({ tags: "@reset-selections" }, async function (this: CustomWorld) {
   if (this.authToken && this.apiRequest) {
     try {
       const client = new UsersApiClient(this.apiRequest, env.usersApiBaseUrl, this.authToken);

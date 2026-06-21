@@ -1,8 +1,25 @@
-class UsersPage {
-  /** @param {import('@playwright/test').Page} page */
-  constructor(page) {
+import type { Locator, Page } from "@playwright/test";
+import type { UserPayload } from "../types/api.types";
+
+export class UsersPage {
+  readonly page: Page;
+  readonly path = "/users";
+  readonly addButton: Locator;
+  readonly searchInput: Locator;
+  readonly table: Locator;
+  readonly refreshButton: Locator;
+  readonly totalLabel: Locator;
+  readonly firstNameInput: Locator;
+  readonly lastNameInput: Locator;
+  readonly emailInput: Locator;
+  readonly phoneInput: Locator;
+  readonly roleSelect: Locator;
+  readonly statusSelect: Locator;
+  readonly formSubmit: Locator;
+  readonly formCancel: Locator;
+
+  constructor(page: Page) {
     this.page = page;
-    this.path = "/users";
     this.addButton = page.getByTestId("users-add");
     this.searchInput = page.getByTestId("users-search");
     this.table = page.getByTestId("users-table");
@@ -18,17 +35,17 @@ class UsersPage {
     this.formCancel = page.getByTestId("user-form-cancel");
   }
 
-  async goto() {
+  async goto(): Promise<void> {
     await this.page.goto(this.path);
     await this.table.waitFor({ state: "visible" });
   }
 
-  async openCreateForm() {
+  async openCreateForm(): Promise<void> {
     await this.addButton.click();
     await this.firstNameInput.waitFor({ state: "visible" });
   }
 
-  async fillUserForm(user) {
+  async fillUserForm(user: Partial<UserPayload>): Promise<void> {
     if (user.firstName !== undefined) await this.firstNameInput.fill(user.firstName);
     if (user.lastName !== undefined) await this.lastNameInput.fill(user.lastName);
     if (user.email !== undefined) await this.emailInput.fill(user.email);
@@ -37,29 +54,26 @@ class UsersPage {
     if (user.status) await this.statusSelect.selectOption(user.status);
   }
 
-  async submitForm() {
+  async submitForm(): Promise<void> {
     await this.formSubmit.click();
   }
 
-  async createUser(user) {
+  async createUser(user: Partial<UserPayload>): Promise<void> {
     await this.openCreateForm();
     await this.fillUserForm(user);
     await this.submitForm();
   }
 
-  userRow(id) {
+  userRow(id: string): Locator {
     return this.page.getByTestId(`user-row-${id}`);
   }
 
-  async search(query) {
+  async search(query: string): Promise<void> {
     await this.searchInput.fill(query);
-    // Debounced search in the app (400ms)
     await this.page.waitForTimeout(500);
   }
 
-  async expectTableLoaded() {
+  async expectTableLoaded(): Promise<void> {
     await this.table.waitFor({ state: "visible" });
   }
 }
-
-module.exports = { UsersPage };

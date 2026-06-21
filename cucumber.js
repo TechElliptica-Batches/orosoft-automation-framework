@@ -1,6 +1,7 @@
 module.exports = {
   default: {
-    require: ["step-definitions/**/*.js", "support/**/*.js"],
+    requireModule: ["ts-node/register"],
+    require: ["step-definitions/**/*.ts", "support/**/*.ts"],
     format: [
       "progress-bar",
       "html:reports/cucumber-report.html",

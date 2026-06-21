@@ -1,9 +1,11 @@
-const path = require("path");
-require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
+import path from "path";
+import dotenv from "dotenv";
+import type { EnvConfig } from "../types/environment.types";
+import { ConfigurationException } from "../exceptions/customExceptions";
 
-const { ConfigurationException } = require("../exceptions/customExceptions");
+dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
-function requireEnv(name, fallback) {
+function requireEnv(name: string, fallback?: string): string {
   const value = process.env[name] ?? fallback;
   if (!value) {
     throw new ConfigurationException(`Missing required environment variable: ${name}`);
@@ -11,7 +13,7 @@ function requireEnv(name, fallback) {
   return value;
 }
 
-const env = Object.freeze({
+export const env: Readonly<EnvConfig> = Object.freeze({
   frontendBaseUrl: requireEnv("FRONTEND_BASE_URL", "http://localhost:5173"),
   usersApiBaseUrl: requireEnv("USERS_API_BASE_URL", "http://localhost:4000/api"),
   productsApiBaseUrl: requireEnv("PRODUCTS_API_BASE_URL", "http://localhost:4001/api"),
@@ -22,5 +24,3 @@ const env = Object.freeze({
   defaultTimeout: Number(process.env.DEFAULT_TIMEOUT || 15000),
   apiTimeout: Number(process.env.API_TIMEOUT || 30000)
 });
-
-module.exports = { env };
