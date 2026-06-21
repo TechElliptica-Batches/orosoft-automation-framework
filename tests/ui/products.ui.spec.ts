@@ -1,9 +1,9 @@
-const { test, expect } = require("../../fixtures/testFixtures");
+import { test, expect } from "../../fixtures/testFixtures";
 
 test.describe("Products UI", () => {
   test.use({ viewport: { width: 1280, height: 720 } });
 
-  test("displays products grid after login", async ({ authenticatedPage, productsPage }) => {
+  test("displays products grid after login", async ({ productsPage }) => {
     await productsPage.goto();
     await productsPage.expectLoaded();
     await expect(productsPage.totalLabel).toBeVisible();

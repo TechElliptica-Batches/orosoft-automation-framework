@@ -1,5 +1,5 @@
-const { test, expect } = require("../../fixtures/testFixtures");
-const { AuthenticationException } = require("../../exceptions/customExceptions");
+import { test, expect } from "../../fixtures/testFixtures";
+import { AuthenticationException } from "../../exceptions/customExceptions";
 
 test.describe("Products API", () => {
   test("GET /products requires authentication", async ({ productsApi }) => {

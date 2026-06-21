@@ -1,6 +1,6 @@
-const { test, expect } = require("../../fixtures/testFixtures");
-const { AuthenticationException } = require("../../exceptions/customExceptions");
-const { assertErrorCode } = require("../../api/helpers/apiResponseHelper");
+import { test, expect } from "../../fixtures/testFixtures";
+import { AuthenticationException } from "../../exceptions/customExceptions";
+import { assertErrorCode } from "../../api/helpers/apiResponseHelper";
 
 test.describe("Auth API", () => {
   test("POST /auth/login returns token for valid admin credentials", async ({ authApi, authData }) => {

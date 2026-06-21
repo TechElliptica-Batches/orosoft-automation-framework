@@ -2,18 +2,21 @@
   "name": "orosoft-automation-framework",
   "version": "1.0.0",
   "private": true,
-  "description": "Playwright automation framework for api-practice (UI + API)",
+  "description": "Playwright TypeScript automation framework for api-practice (UI + API)",
   "scripts": {
     "test": "playwright test",
     "test:ui": "playwright test tests/ui",
     "test:api": "playwright test tests/api",
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
+    "typecheck": "tsc --noEmit",
     "report": "playwright show-report",
     "codegen": "playwright codegen"
   },
   "devDependencies": {
     "@playwright/test": "^1.52.0",
-    "dotenv": "^16.5.0"
+    "@types/node": "^22.15.0",
+    "dotenv": "^16.5.0",
+    "typescript": "^5.8.3"
   }
 }

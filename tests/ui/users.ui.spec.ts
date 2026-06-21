@@ -1,10 +1,10 @@
-const { test, expect } = require("../../fixtures/testFixtures");
-const { buildUser } = require("../../utils/testDataLoader");
+import { test, expect } from "../../fixtures/testFixtures";
+import { buildUser } from "../../utils/testDataLoader";
 
 test.describe("Users UI", () => {
   test.use({ viewport: { width: 1280, height: 720 } });
 
-  test("displays users table after login", async ({ authenticatedPage, usersPage }) => {
+  test("displays users table after login", async ({ usersPage }) => {
     await usersPage.goto();
     await usersPage.expectTableLoaded();
     await expect(usersPage.totalLabel).toBeVisible();

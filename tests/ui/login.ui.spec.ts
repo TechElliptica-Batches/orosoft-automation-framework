@@ -1,4 +1,4 @@
-const { test, expect } = require("../../fixtures/testFixtures");
+import { test, expect } from "../../fixtures/testFixtures";
 
 test.describe("Login UI", () => {
   test("shows login form on unauthenticated visit", async ({ page, loginPage }) => {

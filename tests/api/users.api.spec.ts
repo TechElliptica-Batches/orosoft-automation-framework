@@ -1,6 +1,6 @@
-const { test, expect } = require("../../fixtures/testFixtures");
-const { AuthenticationException, ApiException } = require("../../exceptions/customExceptions");
-const { buildUser } = require("../../utils/testDataLoader");
+import { test, expect } from "../../fixtures/testFixtures";
+import { AuthenticationException, ApiException } from "../../exceptions/customExceptions";
+import { buildUser } from "../../utils/testDataLoader";
 
 test.describe("Users API", () => {
   test("GET /users requires authentication", async ({ usersApi }) => {

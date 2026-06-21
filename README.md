@@ -1,6 +1,6 @@
 # Orosoft Automation Framework
 
-Playwright (JavaScript) test framework for the **api-practice** app — UI tests against the React frontend and API tests against the Users + Products backends.
+Playwright (**TypeScript**) test framework for the **api-practice** app — UI tests against the React frontend and API tests against the Users + Products backends.
 
 **Target app:** `/Users/vaibhavsingh/Desktop/teche-apps/api-practice`
 
@@ -23,11 +23,13 @@ cd /Users/vaibhavsingh/Desktop/teche-apps/orosoft-automation-framework
 npm install
 cp .env.example .env
 npx playwright install
+npm run typecheck
 ```
 
 ## Project structure
 
 ```plaintext
+types/            # Shared TypeScript interfaces
 config/           # Environment loader
 exceptions/       # Custom exception classes
 test-data/        # JSON test data (auth, users, products)
@@ -37,9 +39,11 @@ api/
   helpers/        # API assertion helpers
 pages/            # Page Object Model (UI)
 tests/
-  api/            # API test specs
-  ui/             # UI test specs
+  api/            # API test specs (*.api.spec.ts)
+  ui/             # UI test specs (*.ui.spec.ts)
 utils/            # Test data loader utilities
+playwright.config.ts
+tsconfig.json
 ```
 
 ## Run tests
@@ -50,6 +54,7 @@ npm run test:ui       # UI only
 npm run test:api      # API only
 npm run test:headed   # visible browser
 npm run test:debug    # Playwright inspector
+npm run typecheck     # TypeScript compile check
 npm run report        # open HTML report
 ```
 
@@ -70,7 +75,7 @@ Copy `.env.example` to `.env`:
 
 ## Fixtures
 
-Import from `fixtures/testFixtures.js` instead of `@playwright/test`:
+Import from `fixtures/testFixtures.ts` instead of `@playwright/test`:
 
 - `envConfig` — resolved environment
 - `authData`, `usersData`, `productsData` — JSON test data
@@ -82,7 +87,7 @@ Import from `fixtures/testFixtures.js` instead of `@playwright/test`:
 
 ## Custom exceptions
 
-Located in `exceptions/customExceptions.js`:
+Located in `exceptions/customExceptions.ts`:
 
 - `ConfigurationException` — missing/invalid env config
 - `TestDataException` — test data load/parse errors
@@ -94,9 +99,9 @@ Located in `exceptions/customExceptions.js`:
 
 ## Example usage
 
-```javascript
-const { test, expect } = require("../../fixtures/testFixtures");
-const { buildUser } = require("../../utils/testDataLoader");
+```typescript
+import { test, expect } from "../../fixtures/testFixtures";
+import { buildUser } from "../../utils/testDataLoader";
 
 test("create user via API", async ({ authenticatedUsersApi }) => {
   const user = await authenticatedUsersApi.createUser(buildUser());
