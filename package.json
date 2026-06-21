@@ -2,17 +2,21 @@
   "name": "orosoft-automation-framework",
   "version": "1.0.0",
   "private": true,
-  "description": "Playwright automation framework for api-practice (UI + API)",
+  "description": "Cucumber-js BDD automation framework with Playwright for api-practice (UI + API)",
   "scripts": {
-    "test": "playwright test",
-    "test:ui": "playwright test tests/ui",
-    "test:api": "playwright test tests/api",
-    "test:headed": "playwright test --headed",
-    "test:debug": "playwright test --debug",
-    "report": "playwright show-report",
+    "test": "cucumber-js",
+    "test:ui": "cucumber-js --tags '@ui'",
+    "test:api": "cucumber-js --tags '@api'",
+    "test:auth": "cucumber-js --tags '@auth'",
+    "test:users": "cucumber-js --tags '@users'",
+    "test:products": "cucumber-js --tags '@products'",
+    "test:headed": "HEADLESS=false cucumber-js --tags '@ui'",
+    "test:dry-run": "cucumber-js --dry-run",
+    "report": "open reports/cucumber-report.html",
     "codegen": "playwright codegen"
   },
   "devDependencies": {
+    "@cucumber/cucumber": "^11.2.0",
     "@playwright/test": "^1.52.0",
     "dotenv": "^16.5.0"
   }
